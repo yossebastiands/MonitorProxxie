@@ -1,0 +1,10 @@
+Item,Qty,Approx Unit Price EUR,Approx Total EUR,Source,Notes
+Arduino Uno,1,10.00,10.00,TODO,Main controller
+HC-SR04 ultrasonic sensor,1,2.00,2.00,TODO,Distance measurement
+1088AS 8x8 LED Matrix,1,3.50,3.50,TODO,16-pin direct matrix display
+SG90 micro servo,1,3.00,3.00,TODO,Physical alert
+Buzzer module,1,1.50,1.50,TODO,Audio alert
+Jumper wires + breadboard,1,5.00,5.00,TODO,Prototyping
+3D printing filament share (optional),1,2.00,2.00,Local lab,Generic enclosure
+TOTAL (Version B - core),,,21.50,
+TOTAL (Version B - with enclosure),,,,23.50,

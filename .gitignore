@@ -1,0 +1,30 @@
+/Archive
+
+# Arduino build artifacts
+*.ino.bin
+*.ino.elf
+*.hex
+*.eep
+*.map
+*.lst
+*.o
+*.obj
+*.d
+*.su
+*.a
+
+# Arduino temporary / generated files
+*.ino.cpp
+*.ino.cpp.d
+
+# Arduino IDE 2 local settings and build output
+.arduinoIDE/
+.sketch/
+build/
+
+# VS Code workspace settings (personal)
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

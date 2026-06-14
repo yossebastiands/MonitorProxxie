@@ -1,82 +1,55 @@
 # MonitorProxxie Strategy
 
-This strategy defines how the team will prepare and compare two versions of the project in one repository.
+This document defines the development plan for MonitorProxxie.
 
 ## Objective
 
-Build both Version A and Version B, then decide final demo direction based on reliability, implementation effort, and user experience.
+Build and demonstrate a proximity-based posture monitor using an Arduino Uno
+and a 3D-printed cat enclosure. The device alerts the user with staged audio,
+visual, and physical feedback when they sit too close to the monitor.
 
-## Version Definitions
+## Design Direction
 
-## Version A
-
-- Physical concept: 3D-printed cat model on top of monitor.
-- Feedback concept: motion + sound + RGB status light.
-- Target impression: playful, character-like companion.
-
-## Version B
-
-- Physical concept: generic enclosure (optional 3D print).
-- Feedback concept: 1088AS 8x8 matrix facial expression + motion + sound.
-- Target impression: clear and direct visual communication.
-
-## Independence Rule
-
-Both versions are independent. Do not try to share code or configuration between them. Each team focuses on their version only:
-
-- Version A team: work in `Version_A/` only.
-- Version B team: work in `Version_B/` only.
-
-Exceptions: Read root-level README.md, STRATEGY.md, and CONTRIBUTING.md for shared team process.
+- Physical concept: 3D-printed cat enclosure on a stand.
+- Feedback concept: staged anger — the closer the user, the more intense the
+  servo movement, buzzer tone, and LED brightness.
+- Target impression: playful, character-like companion with real personality.
 
 ## Execution Phases
 
-## Phase 1 - Version A Development
+### Phase 1 — Hardware Validation (done)
 
-Version A tasks (independent):
-
-- Validate wiring for RGB LED and cat enclosure attachment.
-- Build cat enclosure iterations.
-- Implement RGB feedback logic (red = too close, green = good posture).
-- Integrate servo and buzzer alerts.
-- Test and document in `Version_A/docs/`.
+- Wiring confirmed: HC-SR04, HW-479 RGB LED, passive buzzer, SG90 servo.
+- Distance reading via `micros()` polling (avoids `pulseIn` conflict with Servo library).
+- Wokwi simulation confirmed working.
 
 Deliverables:
+- Working sketch in `Main_Project/src/MonitorProxxie/`.
+- Simulation files: `diagram.json`, `wokwi.toml`.
 
-- Working sketch in `Version_A/src/MonitorProxxie_A/`.
-- Build notes in `Version_A/docs/06-test-plan.md`.
-- STL files in `Version_A/hardware/cat_enclosure/stl/`.
+### Phase 2 — Enclosure Design
 
-## Phase 2 - Version B Development
-
-Version B tasks (independent):
-
-- Validate wiring for 1088AS 8x8 LED matrix (16 pins).
-- Finalize angry/happy face patterns.
-- Implement matrix display logic.
-- Integrate servo and buzzer alerts.
-- Test and document in `Version_B/docs/`.
+- Model 3-part enclosure in Fusion 360: main body, cat mask, stand post.
+- All parts connected with M3 screws (fully disassemblable).
+- HC-SR04 eyes visible through cat mask holes.
+- Servo horn exits through top panel.
 
 Deliverables:
+- STL files in `Main_Project/hardware/cat_enclosure/stl/`.
+- Design guide: `Main_Project/hardware/cat_enclosure/fusion360-guide.md`.
 
-- Working sketch in `Version_B/src/MonitorProxxie_B/`.
-- Build notes in `Version_B/docs/06-test-plan.md`.
-- STL files in `Version_B/hardware/enclosure/stl/` (if applicable).
+### Phase 3 — Integration and Testing
 
-## Phase 3 - Evaluation and Comparison
+- Flash sketch to physical Arduino Uno.
+- Mount all components in printed enclosure.
+- Run test plan from `Version_A/docs/06-test-plan.md`.
+- Record results and adjust thresholds if needed.
 
-Evaluate both versions using the same checklist:
+### Phase 4 — Documentation and Demo
 
-- Detection accuracy
-- Alert clarity
-- Mechanical robustness
-- Build complexity/time
-- Presentation quality for grading demo
-
-Deliverables:
-
-- Side-by-side comparison table.
-- Decision recommendation for final demonstration focus.
+- Complete project report from `Main_Project/docs/05-project-report-template.md`.
+- Prepare demo: live distance detection with staged alert behavior.
+- Update team names in README.md before submission.
 
 ## Responsibilities (Suggested)
 

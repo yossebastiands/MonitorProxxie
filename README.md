@@ -1,62 +1,45 @@
 # MonitorProxxie
 
-MonitorProxxie is an Arduino Uno posture monitor for the Interactive Systems module at Technische Hochschule Brandenburg.
+MonitorProxxie is an Arduino Uno proximity monitor for the Interactive Systems module at Technische Hochschule Brandenburg.
 
-This repository now supports two implementation tracks that will be prepared in parallel:
+It detects when a user sits too close to their monitor and responds with a staged alert: a 3D-printed cat enclosure reacts with sound, light, and servo movement depending on how close the user is.
 
-- Version A: 3D-printed cat model version.
-- Version B: LED matrix expression version.
+## Team (Author)
+- Yos Sebastian Denggan Satriaputra
+- Fibin
+- Pramod
 
-Both versions share the same core goal: detect when the user sits too close to the monitor and provide feedback.
+## Behavior
 
-## Version Overview
+| Distance | State | LED | Servo | Buzzer |
+|---|---|---|---|---|
+| ≥ 50 cm | Idle | Green | Rest (90°) | Off |
+| 30–50 cm | Warning | Red | Slight tilt (±2°) | Soft pip |
+| 15–30 cm | Angry | Red | Moderate jitter (±7°) | Assertive beeps |
+| < 15 cm | Rage | Red | Full snap (±12°) | Robot complaint |
+| Returning to safe | Transition | Red → Green | Returns to 90° | Wind-down + chirps |
 
-## Version A (Cat Model)
+## Components
 
-Version A focuses on character-based physical design.
+| Component | Model | Role |
+|---|---|---|
+| Microcontroller | Arduino Uno | Main controller |
+| Distance sensor | HC-SR04 | Measures user distance |
+| RGB LED | HW-479 (4-pin common cathode) | Visual state feedback |
+| Buzzer | Passive buzzer | Audio feedback |
+| Servo motor | SG90 | Physical alert movement |
 
-Behavior:
+## Source Code
 
-- Too close: servo alert motion + buzzer + RGB LED red.
-- Correct posture: servo rest + RGB LED green + buzzer off.
+The working sketch is in:
 
-Design identity:
+```
+Main_Project/src/MonitorProxxie/MonitorProxxie.ino
+```
 
-- Main body is a 3D-printed cat model mounted on top of monitor.
-
-## Version B (LED Matrix Expression)
-
-Version B focuses on expressive digital feedback.
-
-Behavior:
-
-- Too close: angry face on 1088AS 8x8 LED matrix + servo alert + buzzer.
-- Correct posture: happy face + servo rest + buzzer off.
-
-Design identity:
-
-- No required character shell, but optional 3D-printed housing is still allowed.
-
-## Shared Core Components
-
-- Arduino Uno
-- HC-SR04 ultrasonic sensor
-- SG90 micro servo
-- Buzzer
-
-Version-specific display/output:
-
-- Version A: RGB LED + cat enclosure
-- Version B: 1088AS 8x8 LED matrix (16-pin direct matrix)
-
-Optional extension sensors (for either version):
-
-- KY-038 sound sensor
-- MPU-6050 gyro/accelerometer
+The Wokwi simulation files (`diagram.json`, `wokwi.toml`) are in the same folder.
 
 ## Repository Structure
-
-Each version is completely self-contained with its own source code, documentation, and hardware files.
 
 ```text
 .
@@ -64,16 +47,13 @@ Each version is completely self-contained with its own source code, documentatio
 |-- GUIDE.md
 |-- STRATEGY.md
 |-- CONTRIBUTING.md
-|-- .gitignore
 |-- Version_A/
-|   |-- README.md
 |   |-- src/
 |   |   `-- MonitorProxxie_A/
 |   |       |-- MonitorProxxie_A.ino
-|   |       |-- config.h
-|   |       `-- expressions.h (if using matrix)
+|   |       |-- diagram.json
+|   |       `-- wokwi.toml
 |   |-- docs/
-|   |   |-- README.md
 |   |   |-- 01-system-overview.md
 |   |   |-- 02-wiring-diagram.md
 |   |   |-- 03-components-and-roles.md
@@ -82,30 +62,9 @@ Each version is completely self-contained with its own source code, documentatio
 |   |   |-- 06-test-plan.md
 |   |   `-- media/
 |   `-- hardware/
-|       |-- README.md
 |       `-- cat_enclosure/
 |           |-- design-notes.md
-|           `-- stl/
-|-- Version_B/
-|   |-- README.md
-|   |-- src/
-|   |   `-- MonitorProxxie_B/
-|   |       |-- MonitorProxxie_B.ino
-|   |       |-- config.h
-|   |       `-- expressions.h
-|   |-- docs/
-|   |   |-- README.md
-|   |   |-- 01-system-overview.md
-|   |   |-- 02-wiring-diagram.md
-|   |   |-- 03-components-and-roles.md
-|   |   |-- 04-bill-of-materials.csv
-|   |   |-- 05-project-report-template.md
-|   |   |-- 06-test-plan.md
-|   |   `-- media/
-|   `-- hardware/
-|       |-- README.md
-|       `-- enclosure/
-|           |-- design-notes.md
+|           |-- fusion360-guide.md
 |           `-- stl/
 |-- TestLab/
 |   `-- README.md
@@ -113,19 +72,39 @@ Each version is completely self-contained with its own source code, documentatio
     `-- README.md
 ```
 
-## Why this Structure
-
-- **Version_A/** and **Version_B/** are fully independent — each has its own sketches, docs, hardware files, and testing notes.
-- No shared code means no confusion about which version uses which file.
-- Each version can be developed, tested, and documented separately by sub-teams.
-- **TestLab/** is for quick one-off sensor tests and experiments.
-- **Archive/** keeps old attempts for reference and traceability.
-
 ## Team and Course
 
 - Project: MonitorProxxie
 - Module: Interactive Systems
 - Institution: Technische Hochschule Brandenburg
-- Team size: 4-5 students
+- Team size: 4–5 students
 
 Update team names and roles here before final submission.
+
+The Kitchen Analogy
+Imagine your Arduino is a kitchen, and the kitchen has 3 workers: Worker 0, Worker 1, and Worker 2.
+Each worker can only do one job at a time.
+
+You give them jobs:
+
+"Worker 1, keep wiggling the servo motor forever" → Worker 1 is now busy forever
+"Worker 2, make a beeping sound" → Worker 2 is now busy
+
+That's fine so far. But here's the problem...
+
+The Workers Are Messy
+Worker 2 is in charge of making the beeping sound on pin D7.
+But Worker 2 is clumsy. While he's working on D7, he accidentally bumps into D3 — because D3 is also in his workspace.
+When he bumps D3, he accidentally turns off your red LED — even though you never told him to!
+So your code says "red LED ON", the beep starts, and suddenly... red LED turns off by itself. That's the bug.
+
+The Fix
+After every beep, you just yell at the LED pins — "Hey! Get back to where you're supposed to be!"
+That's what applyLED() does. It re-checks what colour the LED should be and sets all the pins again, overwriting whatever Worker 2 accidentally did.
+
+Summary in one sentence
+
+Worker 2 (Timer2) does the beeping, but he's clumsy and accidentally touches the red LED pin while working — so after every beep, the code manually puts the LED back to the right state.
+
+
+That's the whole mystery of the Timer Conflict note.

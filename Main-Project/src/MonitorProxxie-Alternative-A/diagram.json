@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "MonitorProxxie",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 210, "left": 160, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultra1",
+      "top": 30.3,
+      "left": 53.5,
+      "attrs": { "distance": "70" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 40, "left": 490, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": 224.8,
+      "left": 548.3,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 310,
+      "left": 510,
+      "attrs": { "volume": "0.5" }
+    }
+  ],
+  "connections": [
+    [ "ultra1:VCC", "uno:5V", "red", [ "v67.2", "h195.2" ] ],
+    [ "ultra1:GND", "uno:GND.1", "black", [ "v38.4", "h120.7" ] ],
+    [ "ultra1:TRIG", "uno:9", "yellow", [ "v57.6", "h188.2" ] ],
+    [ "ultra1:ECHO", "uno:10", "orange", [ "v48.3", "h172.2" ] ],
+    [ "servo1:V+", "uno:5V", "red", [ "h-134.8", "v302" ] ],
+    [ "servo1:GND", "uno:GND.1", "black", [ "h-144.4", "v-3.6", "h-70.1" ] ],
+    [ "servo1:PWM", "uno:6", "yellow", [ "h-125.2", "v110" ] ],
+    [ "buzzer1:1", "uno:7", "yellow", [] ],
+    [ "buzzer1:2", "uno:GND.2", "black", [] ],
+    [ "rgb1:R", "uno:3", "red", [] ],
+    [ "rgb1:G", "uno:4", "green", [] ],
+    [ "rgb1:B", "uno:5", "blue", [] ],
+    [ "rgb1:COM", "uno:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

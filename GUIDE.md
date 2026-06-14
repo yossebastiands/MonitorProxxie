@@ -29,189 +29,120 @@ The `.ino` file must be inside a folder with the exact same name.
 Example:
 
 ```
-MonitorProxxie_A/          ← folder name
-  MonitorProxxie_A.ino     ← file name must match folder name
+MonitorProxxie/          ← folder name
+  MonitorProxxie.ino     ← file name must match folder name
 ```
 
 If the names do not match, Arduino IDE will not open the sketch. This is why you will see folders that mirror the `.ino` filename throughout this project.
 
 ---
 
-## Part 3 — Why are there two versions?
+## Part 3 — Project design
 
-This project has two design directions, developed in parallel:
+MonitorProxxie uses a 3D-printed cat enclosure to give personality to a proximity sensor.
+The cat reacts with increasing anger the closer you get:
 
-| | Version A | Version B |
-|---|---|---|
-| Display | RGB LED light | 8×8 LED matrix face |
-| Enclosure | 3D-printed cat model | Generic or simple housing |
-| Main alert | Servo + buzzer + red light | Angry face + servo + buzzer |
-| Posture OK | Green light | Happy face |
+| Distance | Reaction |
+|---|---|
+| ≥ 50 cm | Idle — green LED, servo at rest, silent |
+| 30–50 cm | Warning — red LED, tiny servo tilt, soft pip |
+| 15–30 cm | Angry — red LED, noticeable jitter, assertive beeps |
+| < 15 cm | Rage — red LED, full servo snap, robot complaint sounds |
 
-Both versions use the same Arduino Uno and the same HC-SR04 distance sensor at their core. They diverge only in how they show feedback to the user.
-
-The reason for two versions is flexibility — if the cat enclosure proves too difficult to 3D print or too fragile, Version B is a fully working fallback.
+All code is in `Main_Project/src/MonitorProxxie/MonitorProxxie.ino`.
 
 ---
 
 ## Part 4 — Folder by Folder Explanation
 
-### Root level (the top of the repo)
+### Root level
 
 ```
-README.md        ← project overview and version comparison
+README.md        ← project overview and behaviour summary
 GUIDE.md         ← this file, how to navigate the project
-STRATEGY.md      ← plan for developing both versions independently
+STRATEGY.md      ← development plan and phase tracking
 CONTRIBUTING.md  ← rules for how teammates commit and review code
-.gitignore       ← list of files Git should ignore (build outputs, temporary files)
+.gitignore       ← files Git should ignore (build outputs, temp files)
 ```
 
 ---
 
-### Why no shared `src/`, `docs/`, or `hardware/`?
-
-Each version (A and B) is completely independent. There is no shared code folder. This keeps things simple:
-
-- Version A team works only in `Version_A/` folder.
-- Version B team works only in `Version_B/` folder.
-- No confusion about which file belongs where.
-
-**What is a `.h` file?**
-A `.h` file (header file) is like a settings page that the main `.ino` file reads. Instead of scattering pin numbers and constants everywhere, they are kept in one place so the whole team can agree on them.
-
----
-
-### `Version_A/` — Cat model version (complete and self-contained)
+### `Main_Project/` — The complete project (source of truth)
 
 ```
-Version_A/
-  README.md              ← what Version A is and how it differs
+Main_Project/
+  README.md
   src/
-    MonitorProxxie_A/
-      MonitorProxxie_A.ino    ← the sketch for Version A
-      config.h                ← pins and settings for Version A
-      expressions.h (optional)
+    MonitorProxxie/
+      MonitorProxxie.ino     ← the main Arduino sketch
+      diagram.json           ← Wokwi simulation wiring
+      wokwi.toml             ← Wokwi VS Code extension config
   docs/
-    README.md                 ← documentation index
     01-system-overview.md
     02-wiring-diagram.md
     03-components-and-roles.md
     04-bill-of-materials.csv
     05-project-report-template.md
     06-test-plan.md
-    media/                    ← photos and demo videos
+    assembly-guide.tex       ← step-by-step real-life assembly (PDF via LaTeX)
+    media/                   ← photos and demo videos
   hardware/
-    README.md
     cat_enclosure/
       design-notes.md
-      stl/                    ← put your .stl files here
+      fusion360-guide.md     ← full Fusion 360 modelling guide + AI prompts
+      stl/                   ← put your .stl files here when ready
 ```
-
-Version A is fully self-contained. If you are working on the cat enclosure version, everything you need is inside `Version_A/`.
-
----
-
-### `Version_B/` — LED matrix version (complete and self-contained)
-
-```
-Version_B/
-  README.md              ← what Version B is and how it differs
-  src/
-    MonitorProxxie_B/
-      MonitorProxxie_B.ino    ← the sketch for Version B
-      config.h                ← pins and settings for Version B
-      expressions.h           ← LED face patterns
-  docs/
-    README.md                 ← documentation index
-    01-system-overview.md
-    02-wiring-diagram.md
-    03-components-and-roles.md
-    04-bill-of-materials.csv
-    05-project-report-template.md
-    06-test-plan.md
-    media/                    ← photos and demo videos
-  hardware/
-    README.md
-    enclosure/
-      design-notes.md
-      stl/                    ← put your .stl files here
-```
-
-Version B is fully self-contained. If you are working on the matrix face version, everything you need is inside `Version_B/`.
 
 ---
 
 ### `TestLab/` — Scratch experiments
 
-```
-TestLab/
-  README.md
-```
-
-Use this folder for quick throw-away experiments. For example, if you want to test whether the distance sensor is working before writing the full program, put that test sketch here. Nothing in TestLab is treated as final code.
+Use this folder for quick one-off sensor tests. Nothing in TestLab is treated as final code.
 
 ---
 
 ### `Archive/` — Old or failed work
 
-```
-Archive/
-  README.md
-```
-
-If you have an old version of a sketch you want to keep for reference but no longer use, move it here. It stays in the history and can always be found, but it will not confuse anyone looking for the current working files.
+Move old sketches or notes here if you want to keep them for reference without cluttering the main project.
 
 ---
 
 ## Part 5 — Which file do I open in Arduino IDE?
 
-| Goal | File to open |
-|---|---|
-| Work on Version A (cat) | `Version_A/src/MonitorProxxie_A/MonitorProxxie_A.ino` |
-| Work on Version B (matrix) | `Version_B/src/MonitorProxxie_B/MonitorProxxie_B.ino` |
+Open the main sketch:
 
-**How to open a sketch in Arduino IDE:**
+```
+Main_Project/src/MonitorProxxie/MonitorProxxie.ino
+```
+
+**How to open it:**
 
 1. Open Arduino IDE.
-2. Click **File > Open...**
-3. Navigate to the `.ino` file you want.
-4. Select the file and click Open.
-
-Arduino will automatically create a new window with the correct folder structure for that sketch.
+2. Click **File → Open...**
+3. Navigate to `Main_Project/src/MonitorProxxie/MonitorProxxie.ino`.
+4. Click Open.
 
 ---
 
 ## Part 6 — What do I never need to edit?
 
-These files exist to make the repo work correctly but you rarely need to touch them:
-
 | File | Why it exists | When to touch it |
 |---|---|---|
-| `.gitignore` | Prevents build output from being committed | If you add a new file type that keeps appearing in Git changes |
+| `.gitignore` | Prevents build output from being committed | If a new file type keeps appearing in Git changes |
+| `diagram.json` | Wokwi simulation circuit | Only when changing wiring |
+| `wokwi.toml` | Wokwi VS Code extension paths | Only after renaming the sketch |
 
 ---
 
 ## Part 7 — Where do I start as a new team member?
 
-### If working on Version A (cat model):
-
-1. Read [README.md](README.md) — understand what the project is.
-2. Read [STRATEGY.md](STRATEGY.md) — understand the two-version plan.
-3. Open `Version_A/README.md` — understand Version A specifics.
-4. Read `Version_A/docs/02-wiring-diagram.md` — understand the wiring.
-5. Read `Version_A/docs/03-components-and-roles.md` — understand the components.
-6. Open `Version_A/src/MonitorProxxie_A/MonitorProxxie_A.ino` in Arduino IDE and review the code.
-7. Read [CONTRIBUTING.md](CONTRIBUTING.md) — understand how to commit and push code.
-
-### If working on Version B (LED matrix):
-
-1. Read [README.md](README.md) — understand what the project is.
-2. Read [STRATEGY.md](STRATEGY.md) — understand the two-version plan.
-3. Open `Version_B/README.md` — understand Version B specifics.
-4. Read `Version_B/docs/02-wiring-diagram.md` — understand the wiring.
-5. Read `Version_B/docs/03-components-and-roles.md` — understand the components.
-6. Open `Version_B/src/MonitorProxxie_B/MonitorProxxie_B.ino` in Arduino IDE and review the code.
-7. Read [CONTRIBUTING.md](CONTRIBUTING.md) — understand how to commit and push code.
+1. Read [README.md](README.md) — understand what the project does.
+2. Read [STRATEGY.md](STRATEGY.md) — understand the development phases.
+3. Read `Main_Project/README.md` — understand the project structure.
+4. Read `Main_Project/docs/02-wiring-diagram.md` — understand the wiring.
+5. Read `Main_Project/docs/03-components-and-roles.md` — understand the components.
+6. Open `Main_Project/src/MonitorProxxie/MonitorProxxie.ino` in Arduino IDE and review the code.
+7. Read [CONTRIBUTING.md](CONTRIBUTING.md) — understand how to commit and push.
 
 ---
 
@@ -219,14 +150,10 @@ These files exist to make the repo work correctly but you rarely need to touch t
 
 | Type of work | Where to put it |
 |---|---|
-| Version A code changes | `Version_A/src/MonitorProxxie_A/` |
-| Version B code changes | `Version_B/src/MonitorProxxie_B/` |
-| Version A wiring notes | `Version_A/docs/` |
-| Version B wiring notes | `Version_B/docs/` |
-| Cat enclosure STL files | `Version_A/hardware/cat_enclosure/stl/` |
-| Version B enclosure STL files | `Version_B/hardware/enclosure/stl/` |
-| Version A demo photos | `Version_A/docs/media/` |
-| Version B demo photos | `Version_B/docs/media/` |
+| Code changes | `Main_Project/src/MonitorProxxie/` |
+| Wiring and component notes | `Main_Project/docs/` |
+| Enclosure STL files | `Main_Project/hardware/cat_enclosure/stl/` |
+| Demo photos and videos | `Main_Project/docs/media/` |
 | Quick sensor test sketches | `TestLab/` |
 | Old code you want to keep | `Archive/` |
 

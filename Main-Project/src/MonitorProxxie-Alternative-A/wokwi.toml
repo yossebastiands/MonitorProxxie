@@ -1,0 +1,13 @@
+# wokwi.toml — Wokwi VS Code extension config (https://docs.wokwi.com/vscode/getting-started)
+#
+# HOW TO USE
+#   Web editor : go to https://wokwi.com/projects/new/arduino-uno
+#                paste MonitorProxxie.ino and import diagram.json
+#   VS Code    : install the Wokwi extension, then compile first:
+#                  arduino-cli compile --fqbn arduino:avr:uno MonitorProxxie.ino
+#                The extension reads the ELF/HEX paths below.
+
+[wokwi]
+version = 1
+elf     = "build/arduino.avr.uno/MonitorProxxie.ino.elf"
+firmware = "build/arduino.avr.uno/MonitorProxxie.ino.hex"

@@ -1,4 +1,4 @@
-# Version A Project Report Template
+# Project Report Template
 
 ## 1. Title Page
 

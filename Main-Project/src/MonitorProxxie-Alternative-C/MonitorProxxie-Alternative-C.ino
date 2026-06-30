@@ -1,15 +1,15 @@
 /*
-  MonitorProxxie – Version E (Cat enclosure)
+  MonitorProxxie – Version C (Cat enclosure)
   ─────────────────────────────────────────────────────────────
-  Hardware : Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
-             · RGB LED common-cathode (4-pin: R, G, B, COM)
+  Shit you need: Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
+                 · RGB LED common-cathode (4-pin: R, G, B, COM)
 
-  Behaviour
-    IDLE       (dist ≥ 50 cm) → servo 90° · silence    · WHITE
-    ANGRY s1   (30–50 cm)     → calm statement         · YELLOW
-    ANGRY s2   (15–30 cm)     → mild repetition        · ORANGE
-    ANGRY s3   ( 0–15 cm)     → measured complaint     · RED
-    TRANSITION (angry→idle)   → settling down          · RED→ORANGE→YELLOW→WHITE
+  What it does (tldr: distance go smol, cat go grr)
+    IDLE       (dist >= 50 cm) -> servo 90 degrees . silence    . WHITE
+    ANGRY s1   (30-50 cm)      -> calm statement         . YELLOW
+    ANGRY s2   (15-30 cm)      -> mild repetition        . ORANGE
+    ANGRY s3   ( 0-15 cm)      -> measured complaint     . RED
+    TRANSITION (angry->idle)   -> settling down          . RED->ORANGE->YELLOW->WHITE
 
   Sound personality — annoyed robot bird, never an alarm
     Stage 1 : "...hey."
@@ -28,9 +28,10 @@
     Transition : slow descending notes, one per colour step,
                  ending with two soft rising chirps — relief.
 
-  Timer conflict fix
+  Timer conflict fix (this was a pain in the ass)
     Timer2 drives tone() on D7 and can pull D3 (RED_PIN) low mid-beep.
     beepOn() / beepOff() re-assert all LED pins after every tone call.
+    Fucking timers man.
 */
 
 #include <Servo.h>
@@ -39,7 +40,7 @@
 const uint8_t TRIG_PIN   = 9;
 const uint8_t ECHO_PIN   = 10;
 const uint8_t RED_PIN    = 3;
-const uint8_t GREEN_PIN  = 4;
+const uint8_t GREEN_PIN  = 4;   // no PWM on D4, ffs
 const uint8_t BLUE_PIN   = 5;
 const uint8_t SERVO_PIN  = 6;
 const uint8_t BUZZER_PIN = 7;
@@ -53,6 +54,7 @@ Servo servo;
 bool  wasAngry = false;
 
 // ── Distance measurement ──────────────────────────────────────
+// Fuck pulseIn, doing it manually with micros() polling
 long readDistance() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -88,6 +90,7 @@ void setOrange() {
 }
 
 // ── Tone helpers ──────────────────────────────────────────────
+// These exist because Timer2 keeps fucking with our LED pins
 bool currentR = false, currentG = false, currentB = false;
 
 void applyLED() {

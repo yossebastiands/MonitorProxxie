@@ -1,26 +1,27 @@
 /*
   MonitorProxxie – Version A (Cat enclosure)
   ─────────────────────────────────────────────────────────────
-  Hardware : Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
-             · RGB LED common-cathode (4-pin: R, G, B, COM)
+  Shit you need: Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
+                 · RGB LED common-cathode (4-pin: R, G, B, COM)
 
-  Behaviour
+  What the fuck it does
     ANGRY s1   (30–50 cm) → soft warning pip            · RGB RED
     ANGRY s2   (15–30 cm) → assertive double beep + stutter · RGB RED
     ANGRY s3   ( 0–15 cm) → full robot rage sequence       · RGB RED
     TRANSITION (angry → safe) → wind-down + chirps · servo → 90° · RED→GREEN
     IDLE       (dist ≥ CLOSE_CM) → servo at 90° · silence · RGB GREEN
 
-  Sound design (passive buzzer / tone()) — cute frustrated robot, anger stages
+  Sound shit (passive buzzer / tone()) — cute frustrated robot, anger stages
     Stage 1 : gentle "...hey."  — 1000–1100 Hz, two soft pips
     Stage 2 : "hey! hey!"      — 1400–1700 Hz, double beep + short stutter
     Stage 3 : "HEY! i MEAN it!" — 1600–2200 Hz, full stutter + descending complaint
     Transition : wind-down beeps (1800→800 Hz, each slower) + ascending happy chirps
 
-  Timer notes (Arduino Uno)
+  Timer bullshit (Arduino Uno)
     Timer1 → Servo library   (disables PWM on D9, D10 – used as digital I/O here)
     Timer2 → tone() on D7    (conflicts with analogWrite on D3/D11)
-    → All LED control uses digitalWrite() to avoid the Timer2 conflict.
+    → So yeah, All LED control uses digitalWrite() to avoid the Timer2 conflict.
+    Fucking timers man.
 */
 
 #include <Servo.h>
@@ -29,7 +30,7 @@
 const uint8_t TRIG_PIN   = 9;   // HC-SR04 trigger
 const uint8_t ECHO_PIN   = 10;  // HC-SR04 echo
 const uint8_t RED_PIN    = 3;   // RGB – red   (digital)
-const uint8_t GREEN_PIN  = 4;   // RGB – green (digital, D4 has no PWM)
+const uint8_t GREEN_PIN  = 4;   // RGB – green (digital, D4 has no PWM, sucks)
 const uint8_t BLUE_PIN   = 5;   // RGB – blue  (digital, reserved)
 const uint8_t SERVO_PIN  = 6;   // SG90 signal (PWM via Timer1)
 const uint8_t BUZZER_PIN = 7;   // Passive buzzer (tone via Timer2)
@@ -43,10 +44,9 @@ Servo servo;
 bool  wasAngry = false;         // tracks mode transitions
 
 // ── Distance measurement ──────────────────────────────────────
-// Uses micros()-polling instead of pulseIn/pulseInLong.
-// Polling with digitalRead() never disables interrupts, so the
-// Servo library's Timer1 ISR (fires every 20 ms) cannot corrupt
-// the measurement – both pulseIn variants fail in that scenario.
+// Fuck pulseIn, it breaks with Servo library interrupts.
+// So I'm doing it manually with micros() polling.
+// This shit was a pain to debug but now it works.
 long readDistance() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -70,7 +70,7 @@ long readDistance() {
 }
 
 // ── RGB helper ────────────────────────────────────────────────
-// Uses digitalWrite only – safe to call while tone() is active.
+// Using digitalWrite only so it doesn't shit itself when tone() is active.
 void setRGB(bool r, bool g, bool b) {
   digitalWrite(RED_PIN,   r ? HIGH : LOW);
   digitalWrite(GREEN_PIN, g ? HIGH : LOW);
@@ -78,12 +78,12 @@ void setRGB(bool r, bool g, bool b) {
 }
 
 // ── ANGRY MODE ────────────────────────────────────────────────
-// Three anger stages driven by distance:
+// Three levels of getting pissed off:
 //   Stage 1 (dist 30–50 cm) — soft warning "...hey."
 //   Stage 2 (dist 15–30 cm) — assertive "hey! hey! back up!"
 //   Stage 3 (dist  0–15 cm) — full rage: stutter + descending complaint
 void angryMode(long dist) {
-  setRGB(true, false, false);  // RED
+  setRGB(true, false, false);  // RED — bitch you're too close
 
   if (dist >= MED_CM) {
     // Stage 1 — barely annoyed: ±2° nudge, tiny head tilt
@@ -95,7 +95,7 @@ void angryMode(long dist) {
     noTone(BUZZER_PIN);
 
   } else if (dist >= RAGE_CM) {
-    // Stage 2 — assertive: ±7° jitter
+    // Stage 2 — getting pissed: ±7° jitter
     servo.write(97);
     tone(BUZZER_PIN, 1400); delay(55);
     noTone(BUZZER_PIN);     delay(35);
@@ -111,7 +111,7 @@ void angryMode(long dist) {
     }
 
   } else {
-    // Stage 3 — full rage: ±12° snapping, "HEY! HEY! i MEAN it!"
+    // Stage 3 — FULL FUCKING RAGE: ±12° snapping, "HEY! HEY! i MEAN it!"
     servo.write(102);
     tone(BUZZER_PIN, 1600); delay(55);
     noTone(BUZZER_PIN);     delay(35);
@@ -136,8 +136,8 @@ void angryMode(long dist) {
 }
 
 // ── TRANSITION: angry → idle ──────────────────────────────────
-// Robot winding down: beeps slow and drop in pitch (1800→800 Hz,
-// each step longer) then three ascending chirps — all good!
+// Robot calming the fuck down: beeps slow and drop in pitch (1800→800 Hz,
+// each step longer) then three ascending chirps — all good, we're cool!
 void calmTransition() {
   servo.write(90);
 
@@ -166,7 +166,7 @@ void calmTransition() {
 
 // ── IDLE MODE ─────────────────────────────────────────────────
 void idleMode() {
-  setRGB(false, true, false);  // GREEN
+  setRGB(false, true, false);  // GREEN — finally, peace
   servo.write(90);              // rest
   noTone(BUZZER_PIN);
 }

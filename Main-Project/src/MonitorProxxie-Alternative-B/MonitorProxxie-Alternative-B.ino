@@ -1,32 +1,34 @@
 /*
-  MonitorProxxie – Version D (Cat enclosure)
+  MonitorProxxie – Version B (Cat enclosure)
   ─────────────────────────────────────────────────────────────
-  Hardware : Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
-             · RGB LED common-cathode (4-pin: R, G, B, COM)
+  Shit you need: Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
+                 · RGB LED common-cathode (4-pin: R, G, B, COM)
 
-  Pin map matches Wokwi diagram exactly — do not change:
+  Pin map matches Wokwi diagram exactly — do not fucking change it:
     R → D3 · G → D4 · B → D5
 
-  Behaviour
+  What it does (read it, it's not that hard)
     IDLE       (dist ≥ 50 cm) → servo 90° · silence    · WHITE  (R+G+B)
     ANGRY s1   (30–50 cm)     → soft pip               · YELLOW (R+G)
     ANGRY s2   (15–30 cm)     → double beep + stutter  · ORANGE (R + brief G pulse)
     ANGRY s3   ( 0–15 cm)     → full rage sequence     · RED    (R only)
     TRANSITION (angry→idle)   → wind-down + chirps     · RED→ORANGE→YELLOW→WHITE
 
-  Timer conflict fix
+  Timer conflict fix (this was a bitch to figure out)
     Timer2 drives tone() on D7. While a tone is active, Timer2 can
     pull D3 (RED_PIN) low because D3 shares Timer2's output compare.
     beepOn() / beepOff() re-assert all three LED pins after every
     tone() / noTone() call so colors stay correct throughout each beep.
+    God I hate timers.
 
-  Orange on all-digital pins (D3/D4/D5 — no PWM available on D4)
+  Orange on all-digital pins (D3/D4/D5 — no PWM available on D4, fuck you Arduino)
     True PWM orange needs analogWrite on green, but D4 has no PWM.
-    Instead: after setting R HIGH and G LOW, we rapidly pulse G for
+    So here's the janky fix: after setting R HIGH and G LOW, rapidly pulse G for
     ~600 µs every 2 ms inside a short loop before the beep sequence
     starts. The LED's persistence makes it look orange. During beeps
     beepOn/beepOff keep R high; green stays low so it reads as red
     during the actual tone, which is acceptable for a short beep.
+    Not perfect but good enough.
 */
 
 #include <Servo.h>
@@ -35,7 +37,7 @@
 const uint8_t TRIG_PIN   = 9;
 const uint8_t ECHO_PIN   = 10;
 const uint8_t RED_PIN    = 3;   // Timer2 output compare — see beepOn/beepOff fix
-const uint8_t GREEN_PIN  = 4;   // no PWM on D4
+const uint8_t GREEN_PIN  = 4;   // no PWM on D4, stupid
 const uint8_t BLUE_PIN   = 5;
 const uint8_t SERVO_PIN  = 6;
 const uint8_t BUZZER_PIN = 7;
@@ -49,6 +51,7 @@ Servo servo;
 bool  wasAngry = false;
 
 // ── Distance measurement ──────────────────────────────────────
+// micros() polling, not pulseIn — because fuck interrupts breaking things
 long readDistance() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -74,8 +77,9 @@ void setRGB(bool r, bool g, bool b) {
   digitalWrite(BLUE_PIN,  b ? HIGH : LOW);
 }
 
-// Orange: pulse green rapidly for ~100 ms so the LED looks orange.
-// D4 has no PWM so we simulate it with a tight digitalWrite loop.
+// Orange hack: pulse green rapidly for ~100 ms so the LED looks orange.
+// D4 has no PWM so we fake it with a tight digitalWrite loop.
+// It's janky, it works, deal with it.
 void setOrange() {
   digitalWrite(RED_PIN,  HIGH);
   digitalWrite(BLUE_PIN, LOW);
@@ -88,7 +92,7 @@ void setOrange() {
 
 // ── Tone helpers ──────────────────────────────────────────────
 // currentR / currentG / currentB track the desired LED state so
-// beepOn/beepOff can restore all three pins after Timer2 touches them.
+// beepOn/beepOff can restore all three pins after Timer2 fucks with them.
 bool currentR = false, currentG = false, currentB = false;
 
 void applyLED() {
@@ -111,7 +115,7 @@ void beepOff() {
 void angryMode(long dist) {
 
   if (dist >= MED_CM) {
-    // ── Stage 1 — YELLOW ─────────────────────────────────────
+    // ── Stage 1 — YELLOW — barely annoyed ────────────────────
     currentR = true; currentG = true; currentB = false;
     setRGB(true, true, false);
 
@@ -123,9 +127,9 @@ void angryMode(long dist) {
     beepOff();
 
   } else if (dist >= RAGE_CM) {
-    // ── Stage 2 — ORANGE ─────────────────────────────────────
+    // ── Stage 2 — ORANGE — getting pissed ────────────────────
     currentR = true; currentG = false; currentB = false;
-    setOrange();  // pulse green before the beep sequence
+    setOrange();
 
     servo.write(97);
     beepOn(1400); delay(55);
@@ -142,7 +146,7 @@ void angryMode(long dist) {
     }
 
   } else {
-    // ── Stage 3 — RED ────────────────────────────────────────
+    // ── Stage 3 — RED — FULL RAGE ────────────────────────────
     currentR = true; currentG = false; currentB = false;
     setRGB(true, false, false);
 
@@ -171,6 +175,7 @@ void angryMode(long dist) {
 
 // ── TRANSITION: angry → idle ──────────────────────────────────
 // Color sweeps RED → ORANGE → YELLOW → WHITE across wind-down.
+// Robot finally calming the fuck down.
 void calmTransition() {
   servo.write(90);
 
@@ -183,7 +188,7 @@ void calmTransition() {
       currentR = true; currentG = false; currentB = false;
       setRGB(true, false, false);
     } else if (i == 2) {
-      // ORANGE — pulse then hold red for the beep
+      // ORANGE
       currentR = true; currentG = false; currentB = false;
       setOrange();
     } else if (i == 3) {

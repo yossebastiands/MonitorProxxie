@@ -1,15 +1,15 @@
 /*
   MonitorProxxie – Version D (Cat enclosure)
   ─────────────────────────────────────────────────────────────
-  Hardware : Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
-             · RGB LED common-cathode (4-pin: R, G, B, COM)
+  Shit you need: Arduino Uno · HC-SR04 · Passive Buzzer · SG90 Servo
+                 · RGB LED common-cathode (4-pin: R, G, B, COM)
 
-  Behaviour
-    IDLE       (dist ≥ 50 cm) → servo 90° · silence    · WHITE
-    ANGRY s1   (30–50 cm)     → curious alert           · YELLOW
-    ANGRY s2   (15–30 cm)     → impatient staccato      · ORANGE
-    ANGRY s3   ( 0–15 cm)     → flustered trill+slide   · RED
-    TRANSITION (angry→idle)   → relieved wind-down      · RED→ORANGE→YELLOW→WHITE
+  What the fuck it does
+    IDLE       (dist >= 50 cm) -> servo 90 degrees . silence    . WHITE
+    ANGRY s1   (30-50 cm)      -> curious alert           . YELLOW
+    ANGRY s2   (15-30 cm)      -> impatient staccato      . ORANGE
+    ANGRY s3   ( 0-15 cm)      -> flustered trill+slide   . RED
+    TRANSITION (angry->idle)   -> relieved wind-down      . RED->ORANGE->YELLOW->WHITE
 
   Sound personality — annoyed bird trying to communicate with humans
     Stage 1 : "Oh! Hello??"
@@ -28,9 +28,10 @@
     Transition : slower descending wind-down, ends with two soft
                  rising chirps — genuine bird relief.
 
-  Timer conflict fix
+  Timer conflict fix (god this was annoying)
     Timer2 drives tone() on D7 and can pull D3 (RED_PIN) low mid-beep.
     beepOn() / beepOff() re-assert all LED pins after every tone call.
+    Stupid fucking timers.
 */
 
 #include <Servo.h>
@@ -39,7 +40,7 @@
 const uint8_t TRIG_PIN   = 9;
 const uint8_t ECHO_PIN   = 10;
 const uint8_t RED_PIN    = 3;
-const uint8_t GREEN_PIN  = 4;
+const uint8_t GREEN_PIN  = 4;   // no PWM on D4, great
 const uint8_t BLUE_PIN   = 5;
 const uint8_t SERVO_PIN  = 6;
 const uint8_t BUZZER_PIN = 7;
@@ -53,6 +54,7 @@ Servo servo;
 bool  wasAngry = false;
 
 // ── Distance measurement ──────────────────────────────────────
+// Fuck pulseIn, manual micros() polling or bust
 long readDistance() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -88,6 +90,7 @@ void setOrange() {
 }
 
 // ── Tone helpers ──────────────────────────────────────────────
+// These exist because Timer2 keeps shitting on our LED pins
 bool currentR = false, currentG = false, currentB = false;
 
 void applyLED() {
@@ -190,9 +193,9 @@ void angryMode(long dist) {
   }
 }
 
-// ── TRANSITION: angry → idle ──────────────────────────────────
+// ── TRANSITION: angry -> idle ---------------------------------
 // Slower descending wind-down, one note per colour step.
-// Ends with two soft rising chirps — genuine bird relief.
+// Ends with two soft rising chirps — genuine bird relief, finally.
 void calmTransition() {
   servo.write(90);
 

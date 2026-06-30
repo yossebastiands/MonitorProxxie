@@ -1,10 +1,6 @@
 # MonitorProxxie Media
 
-Place project photos and videos here.
-
-Suggested files:
-
-- `cat_model_front.jpg` - Front view of assembled cat
+- `1777379857754.jpg.jpg` - Front view of assembled cat
 - `cat_model_side.jpg` - Side profile showing height and monitor clip
 - `rgb_feedback_red.jpg` - RGB LED showing red (too close)
 - `rgb_feedback_green.jpg` - RGB LED showing green (good posture)

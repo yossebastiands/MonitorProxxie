@@ -34,7 +34,7 @@ It detects when a user sits too close to their monitor and responds with a stage
 The working sketch is in:
 
 ```
-Main_Project/src/MonitorProxxie/MonitorProxxie.ino
+Main-Project/src/.../*.ino
 ```
 
 The Wokwi simulation files (`diagram.json`, `wokwi.toml`) are in the same folder.

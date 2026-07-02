@@ -65,7 +65,7 @@ re-asserting all LED pins via `beepOn()` / `beepOff()` after every tone call.
 ## Feedback Behaviour
 
 - **30–50 cm (warning)**: Red LED + tiny servo nudge + soft pip
-- **15–30 cm (angry)**: Red LED + servo jitter + assertive beeps
-- **< 15 cm (rage)**: Red LED + full servo snap + robot complaint
+- **20–30 cm (angry)**: Red LED + servo jitter + assertive beeps
+- **< 20 cm (rage)**: Red LED + full servo snap + robot complaint
 - **≥ 50 cm (idle)**: Green LED + servo at rest + silent
 

@@ -17,4 +17,4 @@ Proximity-based posture monitor in a 3D-printed cat enclosure.
 
 - `src/` — Arduino sketch (`MonitorProxxie.ino`) and Wokwi simulation files.
 - `hardware/` — Cat enclosure STL files and Fusion 360 design guide.
-- `docs/` — Wiring diagrams, BOM, test plan, assembly guide, and project report.
+- `docs/` — Full documentations.

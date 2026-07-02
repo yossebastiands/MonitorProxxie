@@ -4,7 +4,7 @@ A desktop companion that senses when you sit too close to your screen and reacts
 
 Built for the **Interactive Systems** module at **Technische Hochschule Brandenburg** (ACS, Summer 2026).
 
-## Team — Group 13
+## Team — Group 13 (ACS)
 - **Yos Sebastian Denggan Satriaputra** (satriapu@th-brandenburg.de)
 - **Febin**
 - **Pramod**

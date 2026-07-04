@@ -22,6 +22,12 @@
 .sketch/
 build/
 
+# Python virtual environment & cache
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
 # VS Code workspace settings (personal)
 .vscode/
 

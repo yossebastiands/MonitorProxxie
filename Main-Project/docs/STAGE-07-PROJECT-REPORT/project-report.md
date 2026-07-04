@@ -10,15 +10,15 @@
 
 Staring at a screen for a prolonged time at a close distance, especially combined with bad sitting posture, can increase the risk of eye strain, myopia progression, and musculoskeletal problems compared to maintaining a safe viewing distance with an upright, healthy posture.
 
-Research shows that sitting too close to a screen can increase the risk of having trouble seeing things far away. Meanwhile, poor posture can cause significant back, shoulder, and neck pain (Sheppard & Wolffsohn, 2018; Ip et al., 2008; Gerr et al., 2004). Regular computer users are commonly affected by these factors.
+Research shows that sitting too close to a screen can increase the risk of having trouble seeing things far away. Meanwhile, poor posture can cause significant back, shoulder, and neck pain. (Sheppard & Wolffsohn, 2018; Ip et al., 2008; Gerr et al., 2004). Regular computer users are commonly affected by these factors.
 
 The awareness of this risk has been widely spread especially on the Internet. Despite that, there are many regular computer users that are suffering from it. For example, according to cross-sectional study, 73.7% of university students using digital devices suffered from Computer Vision Syndrome. It also demonstrated that individuals using digital devices in close distance were twice as likely to develop severe visual fatigue (Almuqrashi et al., 2025).
 
-There is lack of practical, non-intrusive mechanisms to monitor and correct their viewing distance and posture in real time. There are some solutions — for example, smartphone notifications, wearable posture sensors, or scheduled break reminders. They usually require active user interaction or operate on platforms that the user is not actively using or fail to provide immediate alerting feedback at the desk.
+There is lack of practical, non-intrusive mechanisms to monitor and correct their viewing distance and posture in real time. There are some solutions - for example, smartphone notifications, wearable posture sensors, or scheduled break reminders. They usually require active user interaction or operate on platforms that the user is not actively using or fail to provide immediate alerting feedback at the desk.
 
-MonitorProxxie addresses this gap. It serves as a desktop companion where it senses how close the user is towards the screen and expresses alerts with character-driven feedback. The device takes the form of a small box, attached with cat-like features such as paws, tail, cat eyes, ears, nose, whiskers, and mouth. An ultrasonic sensor, sitting at the eyes, act as the distance detector. Actively measuring the distance between itself and the object in front of it. In this case, the computer user. If the user leans in too close to the screen, the device will show alerting expressions in three stages. All three stages will show changes in LED color attached to the cat's nose, audio sounds, and tail movements. When the user returns to a safe distance, the device transitions through a calming wind-down sequence, and then it ends up to an idle mode where the LED color stays at white, the audio is silent, and the tail is not moving.
+MonitorProxxie addresses this gap. It serves as a desktop companion where it senses how close the user is towards the screen and expresses alerts with character-driven feedback. The device takes the form of a small box, attached with cat-like features such as paws, tail, cat eyes, ears, nose, whiskers, and mouth. An ultrasonic sensor, sitting at the eyes, act as the distance detector. Actively measuring the distance between itself and the object in front of it. In this case, the computer user. If the user leans in too close to the screen, the device will show alerting expressions in three stages. All three stages will show changes in LED color attached to the cat's nose, audio sounds, and tail movements. When the user returns to a safe distance, the device transitions through a calming wind-down sequence, and then it ends up to an idle mode where the LED color stays at white, the audio is silent, and the tail is not moving
 
-The functional requirements for the device were defined as follows: it must detect the user's distance to the screen using an ultrasonic sensor; it must alert the user through multiple expressive stages when they lean too close; it must be small and lightweight enough to sit on a desk and be powered via USB connection to the computer to a power bank. Non-functional requirements included a cute and appealing visual design, low production cost, and sufficient physical robustness to survive occasional falls from a desk.
+The functional requirements for the device were defined as follows: it must detect the user's distance to the screen using an ultrasonic sensor, it must alert the user through multiple expressive stages when they lean too close, it must be small and lightweight enough to sit on a desk and be powered via USB connection to the computer to a power bank. Non-functional requirements included a cute and appealing visual design, low production cost, and sufficient physical robustness to survive occasional falls from a desk.
 
 ---
 
@@ -36,9 +36,9 @@ The hardware platform is built around an Arduino Uno microcontroller, selected f
 | SG90 Micro Servo | Physical tail movement |
 | Passive Buzzer | Audio alert output |
 | 3D-Printed Cat Enclosure & Accessories | Visual identity |
-| Laser-cut Wooden Box | Enclosure component housing |
+| Laser-cut Wooden Box Enclosure | Component housing |
 
-**Ultrasonic Sensing.** The HC-SR04 sensor emits ultrasonic pulses via its trigger pin and measures the time taken for the echo to return. Distance in centimetres is calculated using the standard formula `distance = (pulse_duration * 0.0343) / 2`. The sensor is mounted in the cat's "eyes," facing forward toward the user's seated position. Timeout guards are implemented on both the trigger and echo phases to prevent the system from hanging if no object is detected or if the echo signal is lost.
+**Ultrasonic Sensing.** The HC-SR04 sensor emits ultrasonic pulses via its trigger pin and measures the time taken for the echo to return. Distance in centimeters is calculated using the standard formula `distance = (pulse_duration * 0.0343) / 2`. The sensor is mounted in the cat's "eyes," facing forward toward the user's seated position. Timeout guards are implemented on both the trigger and echo phases to prevent the system from hanging if no object is detected or if the echo signal is lost.
 
 **RGB LED Feedback.** The RGB LED is a 4-pin common-cathode module positioned in the cat's nose. All colour control uses digitalWrite() rather than analogWrite() to avoid timer conflicts with the servo and buzzer libraries. The LED displays white during idle (safe distance), yellow at stage 1 warning, orange at stage 2, and red at stage 3 (too close). Orange is produced through a rapid PWM-like toggling of the green channel using delayMicroseconds(), creating a perceptually blended orange without requiring hardware PWM on pin D4 (which lacks native PWM support on the Arduino Uno).
 
@@ -50,7 +50,7 @@ The hardware platform is built around an Arduino Uno microcontroller, selected f
 
 ### 2.2 Software Architecture
 
-The firmware works in a loop. On every pass, it checks how far the user is from the screen. Depending on that distance, the device switches between different states: idle when the user is far enough, three increasingly urgent alert stages as they get closer, and a calming wind-down when they move back. The distance boundaries are stored as simple numbers at the top of the code, so they can be adjusted easily. A flag in the code makes sure the calming sequence only plays once each time the user returns to a safe distance — not repeatedly. If the sensor fails to get a reading within 30 milliseconds, the device defaults back to idle. The full structure of the loop is shown in Appendix C.
+The firmware works in a loop. On every pass, it checks how far the user is from the screen. Depending on that distance, the device switches between different states: idle when the user is far enough, three increasingly urgent alert stages as they get closer, and a calming wind-down when they move back. The distance boundaries are stored as simple numbers at the top of the code, so they can be adjusted easily. A flag in the code makes sure the calming sequence only plays once each time the user returns to a safe distance, not repeatedly. If the sensor fails to get a reading within 30 milliseconds, the device defaults back to idle. The full structure of the loop is shown in Appendix C.
 
 ### 2.3 Enclosure Design
 
@@ -60,17 +60,15 @@ The enclosure went through several design iterations. Early versions used entire
 
 ### Circuit Design
 
-*[Insert circuit diagram photo here]*
+![Circuit Diagram](../Media/Circuit.png)
 
 ### Final Prototype
 
-*[Insert photo of final prototype here]*
-
-*[Insert photo of internal wiring/components here]*
+![Final Prototype](../Media/FinalPrototype00.JPG)
 
 ### UML Activity Diagram
 
-*[Insert UML state diagram here — see docs/STAGE-02-UML-Diagram]*
+![UML State Diagram](../Media/UML-Diagram-Updated-Version.drawio.png)
 
 ---
 
@@ -80,11 +78,11 @@ The enclosure went through several design iterations. Early versions used entire
 
 A usability evaluation was conducted with 8 participants (P1–P8), recruited from the university campus. The sample size exceeds the commonly cited threshold of 5 users, which Nielsen (1993) found sufficient to uncover approximately 85% of usability problems. Participants ranged in age from early 20s to 65, with daily computer use varying from 2 to over 8 hours. None had previously used a posture-monitoring device, though two (P3, P5) had prior awareness of their own poor posture habits.
 
-The evaluation followed a semi-structured interview protocol. Each participant was seated at a desk with the MonitorProxxie prototype placed beside the monitor. They were asked to perform a reading task involving text in varying font sizes — from large, easily readable paragraphs to very small text that naturally encouraged leaning closer to the screen. During the task, the device operated autonomously, responding to proximity changes with LED colour shifts, servo tail movements, and staged audio alerts.
+The evaluation followed a semi-structured interview protocol. Each participant was seated at a desk with the MonitorProxxie prototype placed beside the monitor. They were asked to perform a reading task involving text in varying font sizes, from large, easily readable paragraphs to very small text that naturally encouraged leaning closer to the screen. During the task, the device operated autonomously, responding to proximity changes with LED colour shifts, servo tail movements, and staged audio alerts.
 
 After the reading task, participants were interviewed using a structured question set covering their experience with the device: what they noticed, how the device's reactions made them feel, whether they detected different stages of feedback, what they understood from the coloured lights and sounds, and whether they would want such a device on their own desk.
 
-Interview transcripts were analysed using a hybrid qualitative coding approach: deductive coding against the seven usability goals defined by Sharp, Rogers, and Preece (2019) — effectiveness, efficiency, safety, utility, learnability, memorability, and satisfaction — combined with inductive coding to capture emergent themes following Saldana (2021).
+Interview transcripts were analysed using a hybrid qualitative coding approach: deductive coding against the seven usability goals defined by Sharp, Rogers, and Preece (2019), effectiveness, efficiency, safety, utility, learnability, memorability, and satisfaction, combined with inductive coding to capture emergent themes following Saldana (2021).
 
 ### 3.2 Findings
 
@@ -101,10 +99,10 @@ Interview transcripts were analysed using a hybrid qualitative coding approach: 
 **Utility.** Users who already knew they had bad posture were the most interested in buying the device. One heavy computer user (8+ hours a day) wanted the device but only with tail feedback, no sounds or lights. The oldest user, aged 65, thought the device would be useful for children and people who wear glasses, but not for themselves.
 
 **Emergent Themes.** Four patterns stood out from the interviews:
-1. The buzzer sound was the most common complaint, mentioned by 5 of 8 users;
-2. Most users (6 of 8) did not notice the middle warning stage, suggesting the three-stage system needs to be clearer or simplified to two stages;
-3. Three users were so focused on their task that they missed most of the device's feedback, and the tail movement was the only thing that could get their attention;
-4. The LED is caught between two problems, too dim for some to see, too bright and annoying for others.
+1. the buzzer sound was the most common complaint, mentioned by 5 of 8 users;
+2. most users (6 of 8) did not notice the middle warning stage, suggesting the three-stage system needs to be clearer or simplified to two stages;
+3. three users were so focused on their task that they missed most of the device's feedback, and the tail movement was the only thing that could get their attention;
+4. the LED is caught between two problems, too dim for some to see, too bright and annoying for others.
 
 ---
 
@@ -120,15 +118,9 @@ The project achieved its primary objective: building a functional, aesthetically
 
 ## 5. Bibliography
 
-Doring, N. (2023). *Forschungsmethoden und Evaluation in den Sozial- und Humanwissenschaften* (6th ed.). Springer.
-
-Gerr, F., Marcus, M., & Monteilh, C. (2004). Epidemiology of musculoskeletal disorders among computer users: Lesson learned from the role of posture and keyboard use. *Journal of Electromyography and Kinesiology*, 14(1), 25–31. https://doi.org/10.1016/j.jelekin.2003.09.014
-
-Ip, J. M., Saw, S.-M., Rose, K. A., Morgan, I. G., Kifley, A., Wang, J. J., & Mitchell, P. (2008). Role of near work in myopia: Findings in a sample of Australian school children. *Investigative Ophthalmology & Visual Science*, 49(7), 2903–2910. https://doi.org/10.1167/iovs.07-0804
-
 * Almuqrashi, A., Al-Noumani, H., Al-Abri, F., Al-Hinai, H., & Bani Oraba, H. (2025). The prevalence of computer vision syndrome and associated factors among university students in Oman: A cross-sectional study. *BMC Public Health*, 25(1), Article 2668. https://doi.org/10.1186/s12889-025-23823-9
 
-* Doring, N. (2023). *Forschungsmethoden und Evaluation in den Sozial- und Humanwissenschaften* (6th ed.). Springer.
+* Döring, N. (2023). *Forschungsmethoden und Evaluation in den Sozial- und Humanwissenschaften* (6th ed.). Springer.
 
 * Gerr, F., Marcus, M., & Monteilh, C. (2004). Epidemiology of musculoskeletal disorders among computer users: Lesson learned from the role of posture and keyboard use. *Journal of Electromyography and Kinesiology*, 14(1), 25–31. https://doi.org/10.1016/j.jelekin.2003.09.014
 

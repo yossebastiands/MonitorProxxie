@@ -2,9 +2,7 @@ I : Interviewer
 P : Participant
 
 I:	Hello, my name is Febin and you are? 
-P:	I am Johan.
-I:	So, how old are you?
-P:	I am 24.
+P:	I am [P6].
 I:	Okay.So, I am going to ask you some questions based on your experience with our device.Is it okay? 
 P:	Yeah, sure.
 I:	Okay.So, how much time do you typically spend using a computer in a day? 

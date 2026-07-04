@@ -4,9 +4,7 @@ P: Participant
 --- 
 
 I:	My name is Febin Santosh, and you are?
-P:	 My name is Christoph. 
-I:	And how old are you? 
-P:	I'm 39 years old. 
+P:	 My name is [P7]. 
 I.	So now I'm going to ask you some questions based on the experience you had with our device. Is it okay?
 P:	 Yes.
 I:	 So my first question is, how much time did you typically spend using a computer in a day?

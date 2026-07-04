@@ -1,7 +1,7 @@
 I: Interviewer
 P: Participant
 
-I:	Hello Max, we are starting the interview now. So we are starting from the warm-up questions. So the first warm-up question is how much time do you typically spend using a computer in a day? 
+I:	Hello [P4], we are starting the interview now. So we are starting from the warm-up questions. So the first warm-up question is how much time do you typically spend using a computer in a day? 
 P:	I guess like five hours.
 
 I:	Have you ever used a device or an app that reminds you about your sitting posture? 
@@ -24,5 +24,5 @@ P:	I guess it would be good for my eyes if I had this thing on my desk.
 
 I:	Is there any feedback for the development of this device? 
 P:	I think the colors are a little bit small. So if I look at the screen, I can't recognize them. 
-I:	Thank you so much, Max.Thank you so much for the interview.
+I:	Thank you so much, [P4]. Thank you so much for the interview.
 

@@ -2,7 +2,7 @@ I: Interviewer
 P: Participant
 
 I:	What's your name? 
-P:	My name is Danish, I'm 22 years old, studying Informatics. 
+P:	My name is [P3]. 
 I:	 Okay, now we are moving on to the warm-up questions.So, the first question is, how much time do you typically spend using a computer in a day?
 P:	So, I would say I spend most of my days on my computer about 5 hours up.
 I:	Okay, have you ever used a device or an app that reminds you about your sitting posture? 

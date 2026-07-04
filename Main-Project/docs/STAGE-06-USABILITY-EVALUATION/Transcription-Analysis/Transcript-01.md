@@ -3,7 +3,7 @@ P: Participant
 
 
 I	:Hallo, Guten Tag. Wie ist dein Name?
-P	:Mein Name is Abdullahi Machamadara.
+P	:Mein Name is [P1].
 
 I	:Ok, wir machen weiter auf Englisch ja
 P	:Mhm

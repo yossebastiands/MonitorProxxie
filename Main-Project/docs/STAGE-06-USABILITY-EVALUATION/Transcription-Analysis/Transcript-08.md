@@ -5,11 +5,7 @@ P: Participant
 
 I:	Hello, my name is febin Santosh and you are? 
 
-P.	Sameer Traj 
-
-I:	And how old are you? 
-
-P:	65 
+P.	[P8] 
 
 I:	So, I have a few questions to ask you based on your experience with our device, is it ok? 
 

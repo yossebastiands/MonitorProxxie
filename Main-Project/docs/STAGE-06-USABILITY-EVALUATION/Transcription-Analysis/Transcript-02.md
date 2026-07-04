@@ -2,7 +2,7 @@ I: Interviewer
 P: Participant
 
 I	:So, what's your name again? 
-P	:My name is Vanessa. 
+P	:My name is [P2]. 
 I	: Okay, so we are going to the warm-up questions now.
 I	:The first warm-up question is, how much time do you typically spend using a computer in a day? 
 P	:So, my personal laptop I don't really use that much, but when I use my smartphone and my iPad, I'm at around 6 hours a day. 

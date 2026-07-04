@@ -202,20 +202,20 @@ Typically, we analyze each recording, and label each code for them. And then we 
 
 > **Course:** Interactive Systems | **Project:** MonitorProxxie (ACS Group)  
 > **Method:** Semi-structured interviews with qualitative coding (Hybrid: Deductive + Inductive)  
-> **Participants:** 5 (P1 Abdullahi, P2 Vanessa, P3 Danish, P4 Max, P5 Khalil)  
+> **Participants:** 5 (P1, P2, P3, P4, P5)  
 > **Coding Framework:** 7 Usability Goals (Sharp et al., 2019) + Emergent themes (Saldaña, 2021)
 
 ---
 
 ## 1. 👥 Participant Overview
 
-| ID | Name | Age / Occupation | Daily Computer Use | Prior Posture Tools? | Adoption Intent |
-|----|------|-----------------|--------------------|---------------------|-----------------|
-| P1 | Abdullahi | Student | 8+ hrs | ❌ No | 🟡 Hesitant |
-| P2 | Vanessa | Student | ~6 hrs (mobile/iPad) | ❌ No | 🟡 Wrong platform |
-| P3 | Danish | Informatics (22) | ~5 hrs | ❌ No | 🟢 Yes |
-| P4 | Max | Student | ~5 hrs | ❌ No | 🟢 Yes (eye health) |
-| P5 | Khalil | Student | 3–5 hrs | ❌ No (but interested) | 🟡 Conditional (sound) |
+| ID | Occupation | Daily Computer Use | Prior Posture Tools? | Adoption Intent |
+|----|-----------|--------------------|---------------------|-----------------|
+| P1 | Student | 8+ hrs | ❌ No | 🟡 Hesitant |
+| P2 | Student | ~6 hrs (mobile/iPad) | ❌ No | 🟡 Wrong platform |
+| P3 | Informatics | ~5 hrs | ❌ No | 🟢 Yes |
+| P4 | Student | ~5 hrs | ❌ No | 🟢 Yes (eye health) |
+| P5 | Student | 3–5 hrs | ❌ No (but interested) | 🟡 Conditional (sound) |
 
 **Target market insight:** P3 and P5 — who **already knew they had bad posture** — were the most interested in adoption. Self-awareness of the problem is a strong predictor of purchase intent.
 
@@ -227,11 +227,11 @@ Typically, we analyze each recording, and label each code for them. And then we 
 
 | Participant | Evidence | Verdict |
 |-------------|----------|---------|
-| P1 — Abdullahi | Heard beeps, understood cause-effect, noticed all 3 stages | ✅ |
-| P2 — Vanessa | Heard audio + saw tail movement; only 2/3 stages | ✅ |
-| P3 — Danish | Understood lean-in → beep → correct; 2/3 stages | ✅ |
-| P4 — Max | Heard noises but **didn't understand them**; too focused on task | ❌ |
-| P5 — Khalil | Best technical understanding; "scanned my face perfectly" | ✅ |
+| P1 | Heard beeps, understood cause-effect, noticed all 3 stages | ✅ |
+| P2 | Heard audio + saw tail movement; only 2/3 stages | ✅ |
+| P3 | Understood lean-in → beep → correct; 2/3 stages | ✅ |
+| P4 | Heard noises but **didn't understand them**; too focused on task | ❌ |
+| P5 | Best technical understanding; "scanned my face perfectly" | ✅ |
 
 > **Overall: 🟢 GOOD** — 4/5 participants were effectively alerted. P4's deep-focus scenario is a real-world edge case worth addressing.
 
@@ -249,11 +249,11 @@ All participants reported **real-time response** with no complaints about lag or
 
 | Participant | Response | Verdict |
 |-------------|----------|---------|
-| P1 — Abdullahi | "Felt wrong" — **intentional by design** ✅ | 🟢 Intentional alert |
-| P2 — Vanessa | "Positive nudge" — felt supportive ✅ | 🟢 Ideal |
-| P3 — Danish | "Not bothering me at all... like a buddy" ✅ | 🟢 Ideal |
-| P4 — Max | "A little bit more aggressive" ⚠️ | 🟡 Minor |
-| P5 — Khalil | "Unsettling voice" — strongest negative ⚠️ | 🟡 Needs attention |
+| P1 | "Felt wrong" — **intentional by design** ✅ | 🟢 Intentional alert |
+| P2 | "Positive nudge" — felt supportive ✅ | 🟢 Ideal |
+| P3 | "Not bothering me at all... like a buddy" ✅ | 🟢 Ideal |
+| P4 | "A little bit more aggressive" ⚠️ | 🟡 Minor |
+| P5 | "Unsettling voice" — strongest negative ⚠️ | 🟡 Needs attention |
 
 > **Overall: 🟢 GOOD** — The "felt wrong" response (P1) is **intentional alerting**, not a safety flaw. However, P4 and P5 described the sound as "aggressive"/"unsettling" — the **tone quality**, not the concept, is the issue.
 
@@ -263,11 +263,11 @@ All participants reported **real-time response** with no complaints about lag or
 
 | Participant | Response | Verdict |
 |-------------|----------|---------|
-| P1 — Abdullahi | Understands purpose but unsure about daily use | 🟡 Hesitant |
-| P2 — Vanessa | Sees value for others; wants mobile version | 🟡 Platform gap |
-| P3 — Danish | "Yes, this is a good device to help me" | 🟢 Wants it |
-| P4 — Max | "Good for my eyes" — health benefit perceived | 🟢 Wants it |
-| P5 — Khalil | Had pre-existing desire for a posture solution | 🟢 Conditional |
+| P1 | Understands purpose but unsure about daily use | 🟡 Hesitant |
+| P2 | Sees value for others; wants mobile version | 🟡 Platform gap |
+| P3 | "Yes, this is a good device to help me" | 🟢 Wants it |
+| P4 | "Good for my eyes" — health benefit perceived | 🟢 Wants it |
+| P5 | Had pre-existing desire for a posture solution | 🟢 Conditional |
 
 > **Overall: 🟢 GOOD** — Core utility is validated. The device solves a real problem for posture-aware users.
 
@@ -277,11 +277,11 @@ All participants reported **real-time response** with no complaints about lag or
 
 | Participant | LED Understanding | Audio Understanding | Verdict |
 |-------------|-------------------|---------------------|---------|
-| P1 — Abdullahi | 🔴 Confused — saw colors, no meaning | 🟢 Heard all stages | 🔴 Problem |
-| P2 — Vanessa | 🟢 White/yellow/red mapped correctly | 🟡 Heard 2/3 stages | 🟢 Good |
-| P3 — Danish | 🟡 White=on, Red=alarm (partial) | 🟡 2/3 stages | 🟡 Partial |
-| P4 — Max | 🔴 "Colors too small to see" | 🔴 "Don't know what noises mean" | 🔴 Problem |
-| P5 — Khalil | 🟢 Understood red/green mapping | 🟡 2/3 stages | 🟢 Good |
+| P1 | 🔴 Confused — saw colors, no meaning | 🟢 Heard all stages | 🔴 Problem |
+| P2 | 🟢 White/yellow/red mapped correctly | 🟡 Heard 2/3 stages | 🟢 Good |
+| P3 | 🟡 White=on, Red=alarm (partial) | 🟡 2/3 stages | 🟡 Partial |
+| P4 | 🔴 "Colors too small to see" | 🔴 "Don't know what noises mean" | 🔴 Problem |
+| P5 | 🟢 Understood red/green mapping | 🟡 2/3 stages | 🟢 Good |
 
 > **Overall: 🟡 PARTIAL** — Learnability is the **most inconsistent** goal. Audio works better than visuals, but LED meanings and the middle stage are not universally understood.
 
@@ -299,11 +299,11 @@ Linked to learnability: if signals aren't learned, they can't be remembered. The
 
 | Participant | Positive | Negative | Verdict |
 |-------------|----------|----------|---------|
-| P1 — Abdullahi | "Interesting lights" | Size concern, adoption hesitancy | 🟡 Mixed |
-| P2 — Vanessa | "Cute," "friendly," "positive nudge" | Platform mismatch | 🟢 High |
-| P3 — Danish | "Like a buddy," "nice to have as a cat" | — | 🟢 High |
-| P4 — Max | "Pretty cute," good for eyes | "Aggressive" tone | 🟡 Moderate |
-| P5 — Khalil | "Like the concept/design" | "Unsettling" sound, "just a box" | 🟡 Moderate |
+| P1 | "Interesting lights" | Size concern, adoption hesitancy | 🟡 Mixed |
+| P2 | "Cute," "friendly," "positive nudge" | Platform mismatch | 🟢 High |
+| P3 | "Like a buddy," "nice to have as a cat" | — | 🟢 High |
+| P4 | "Pretty cute," good for eyes | "Aggressive" tone | 🟡 Moderate |
+| P5 | "Like the concept/design" | "Unsettling" sound, "just a box" | 🟡 Moderate |
 
 > **Overall: 🟡 MODERATE-HIGH** — The cat aesthetic generates strong positive reactions. Sound quality is the main satisfaction drag.
 
@@ -315,11 +315,11 @@ Linked to learnability: if signals aren't learned, they can't be remembered. The
 
 | Participant | Sound Verdict |
 |-------------|---------------|
-| P1 — Abdullahi | 🟢 Neutral — worked as expected |
-| P2 — Vanessa | 🟢 Neutral — noticed the tones |
-| P3 — Danish | 🟡 Wants **cat meow sounds** instead |
-| P4 — Max | 🔴 "A little bit more **aggressive**" |
-| P5 — Khalil | 🔴 "**Unsettling**," "**aggressive**," "**disturbing**" |
+| P1 | 🟢 Neutral — worked as expected |
+| P2 | 🟢 Neutral — noticed the tones |
+| P3 | 🟡 Wants **cat meow sounds** instead |
+| P4 | 🔴 "A little bit more **aggressive**" |
+| P5 | 🔴 "**Unsettling**," "**aggressive**," "**disturbing**" |
 
 **Frequency:** 3 of 5 participants had negative or improvement-oriented comments about sound.
 
@@ -331,11 +331,11 @@ Linked to learnability: if signals aren't learned, they can't be remembered. The
 
 | Participant | Stages Detected |
 |-------------|-----------------|
-| P1 — Abdullahi | ✅ 3 of 3 |
-| P2 — Vanessa | ⚠️ 2 of 3 (missed middle) |
-| P3 — Danish | ⚠️ 2 of 3 (missed middle) |
-| P4 — Max | ❌ 0 of 3 (too focused) |
-| P5 — Khalil | ⚠️ 2 of 3 (missed middle) |
+| P1 | ✅ 3 of 3 |
+| P2 | ⚠️ 2 of 3 (missed middle) |
+| P3 | ⚠️ 2 of 3 (missed middle) |
+| P4 | ❌ 0 of 3 (too focused) |
+| P5 | ⚠️ 2 of 3 (missed middle) |
 
 **Frequency:** 4 of 5 participants missed at least one stage; 3 of 5 specifically missed the **middle "Angry" (15–30 cm) state**.
 
@@ -347,11 +347,11 @@ Linked to learnability: if signals aren't learned, they can't be remembered. The
 
 | Participant | Aesthetic Response |
 |-------------|-------------------|
-| P1 — Abdullahi | Lights caught attention |
-| P2 — Vanessa | "Cute," "friendly" |
-| P3 — Danish | "Like a buddy," "nice to have as a cat" |
-| P4 — Max | "Pretty cute" |
-| P5 — Khalil | "Looks pretty nice... cat face" |
+| P1 | Lights caught attention |
+| P2 | "Cute," "friendly" |
+| P3 | "Like a buddy," "nice to have as a cat" |
+| P4 | "Pretty cute" |
+| P5 | "Looks pretty nice... cat face" |
 
 **Frequency:** 5 of 5 participants had **positive comments** about the visual design.
 
@@ -363,11 +363,11 @@ Linked to learnability: if signals aren't learned, they can't be remembered. The
 
 | Participant | LED Understanding |
 |-------------|-------------------|
-| P1 — Abdullahi | 🔴 Confused — saw colors, didn't understand meanings |
-| P2 — Vanessa | 🟢 Fully understood white/yellow/red |
-| P3 — Danish | 🟡 Partial — white=on, red=alarm |
-| P4 — Max | 🔴 "Colors too small to see from screen distance" |
-| P5 — Khalil | 🟢 Understood red=bad, green=good |
+| P1 | 🔴 Confused — saw colors, didn't understand meanings |
+| P2 | 🟢 Fully understood white/yellow/red |
+| P3 | 🟡 Partial — white=on, red=alarm |
+| P4 | 🔴 "Colors too small to see from screen distance" |
+| P5 | 🟢 Understood red=bad, green=good |
 
 **Frequency:** 2 of 5 had clear understanding, 2 had partial, 1 had complete confusion, 1 had physical visibility issues.
 
@@ -379,11 +379,11 @@ Linked to learnability: if signals aren't learned, they can't be remembered. The
 
 | Participant | Self-Aware of Posture? | Adoption |
 |-------------|----------------------|----------|
-| P1 — Abdullahi | Not mentioned | 🟡 Hesitant |
-| P2 — Vanessa | Uses mobile mostly | 🟡 Wrong platform |
-| P3 — Danish | "I cannot sometimes notice that I have a bad posture" | 🟢 Yes |
-| P4 — Max | Not explicitly | 🟢 Yes (eye health) |
-| P5 — Khalil | "I always see that my posture collapses over time" | 🟡 Conditional |
+| P1 | Not mentioned | 🟡 Hesitant |
+| P2 | Uses mobile mostly | 🟡 Wrong platform |
+| P3 | "I cannot sometimes notice that I have a bad posture" | 🟢 Yes |
+| P4 | Not explicitly | 🟢 Yes (eye health) |
+| P5 | "I always see that my posture collapses over time" | 🟡 Conditional |
 
 **Insight:** Participants who **already know they have a posture problem** are the most likely to adopt. This suggests marketing should target people who are **already concerned about their desk ergonomics** but lack a solution.
 

@@ -9,18 +9,18 @@
 
 ## 1. Participant Overview
 
-| ID | Age / Occupation | Daily Computer Use | Prior Posture Tools? | Adoption Intent |
-|----|-----------------|--------------------|---------------------|-----------------|
+| ID | Occupation | Daily Computer Use | Prior Posture Tools? | Adoption Intent |
+|----|-----------|--------------------|---------------------|-----------------|
 | P1 | Student | 8+ hrs | No | Fair — Hesitant |
 | P2 | Student | ~6 hrs (mobile/iPad) | No | Fair — Wrong platform |
-| P3 | Informatics (22) | ~5 hrs | No | Good — Yes |
+| P3 | Informatics | ~5 hrs | No | Good — Yes |
 | P4 | Student | ~5 hrs | No | Good — Yes (eye health) |
 | P5 | Student | 3–5 hrs | No (but interested) | Fair — Conditional (sound) |
-| P6 | 24 y/o | ~2 hrs | No | Fair — Conditional (dimmer LED) |
-| P7 | 39 y/o | 8+ hrs | No | Fair — Conditional (remove LED+beeping) |
-| P8 | 65 y/o | ~6 hrs | No (has stand-up watch) | Poor — No (for children only) |
+| P6 | — | ~2 hrs | No | Fair — Conditional (dimmer LED) |
+| P7 | — | 8+ hrs | No | Fair — Conditional (remove LED+beeping) |
+| P8 | — | ~6 hrs | No (has stand-up watch) | Poor — No (for children only) |
 
-**Target market insight:** P3 and P5 — who **already knew they had bad posture** — were the most interested in adoption. Self-awareness of the problem is a strong predictor of purchase intent. P7 (39, heavy user) was the **only participant to detect all 3 stages**, while P8 (65) self-excluded entirely, seeing the device as suitable **only for children**.
+**Target market insight:** P3 and P5 — who **already knew they had bad posture** — were the most interested in adoption. Self-awareness of the problem is a strong predictor of purchase intent. P7 (heavy user) was the **only participant to detect all 3 stages**, while P8 self-excluded entirely, seeing the device as suitable **only for children**.
 
 ---
 

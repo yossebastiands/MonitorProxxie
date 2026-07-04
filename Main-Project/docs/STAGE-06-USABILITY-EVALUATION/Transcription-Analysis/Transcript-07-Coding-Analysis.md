@@ -2,7 +2,7 @@
 
 > **Project:** MonitorProxxie — Proximity-Sensing Cat Desk Companion
 > **Participant:** P7
-> **Occupation:** 39 y/o — 8+ hrs/day on computer (heavy user)
+> **Occupation:** 8+ hrs/day on computer (heavy user)
 > **Session Date:** (Not specified)
 > **Coding Method:** Hybrid (Deductive: 7 usability goals + Inductive: emergent codes)
 
